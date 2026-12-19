@@ -234,7 +234,8 @@ class ReusableWorkflowContract(unittest.TestCase):
         workflow = read(WORKFLOWS / "expo-ios-release.yml")
         self.assert_workflow_contains(
             "expo-ios-release.yml",
-            "runs-on: macos-26",
+            "runs-on: ${{ inputs.runner }}",
+            "default: macos-26",
             "maxim-lobanov/setup-xcode@",
             "xcode-version: ${{ inputs.xcode_version }}",
             "Assert no .env leaked into the checkout",
